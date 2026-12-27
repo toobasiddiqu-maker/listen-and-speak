@@ -244,6 +244,15 @@ function checkEnglish(input){
   rule(/\brepeat\s+again\b/gi,function(m){return keepCase(m,'repeat')},'“Repeat” already means “say again”, so just say “repeat”.');
   rule(/\bcousin\s+(brother|sister)\b/gi,function(m){return keepCase(m,'cousin')},'In English we just say “cousin” — no “brother” or “sister” after it.');
 
+  // the market (place) — but never school/home/work/bed/hospital, which take no article
+  var marketModifier='research|price|prices|trend|trends|share|value|analysis|conditions|strategy|segment|size|growth|demand|supply|place|leader|leaders|report|data|news|update|updates|rate|rates|index|capitalisation|capitalization';
+  rule(new RegExp('\\b(go|goes|going|went|gone|come|comes|coming|came|walk|walks|walking|walked|drive|drives|driving|drove|travel|travels|travelling|traveling|travelled|traveled|run|runs|running|ran|head|heads|heading|headed|return|returns|returning|returned)\\s+to\\s+market\\b(?!\\s+(?:'+marketModifier+')\\b)','gi'),
+    function(m,v){return keepCase(m,v.toLowerCase()+' to the market')},
+    'We usually say “the market” for the place: “go to the market”, not “go to market”.');
+  rule(new RegExp('\\b(in|from)\\s+market\\b(?!\\s+(?:'+marketModifier+')\\b)','gi'),
+    function(m,p){return keepCase(m,p.toLowerCase()+' the market')},
+    function(m,p){return 'We usually say “the market” for the place: “'+p.toLowerCase()+' the market”, not “'+p.toLowerCase()+' market”.'});
+
   // since + duration -> for
   rule(/\bsince\s+((?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|a|an|few|many|several)\s+(?:days|weeks|months|years|hours))\b/gi,
     function(m,d){return keepCase(m,'for '+d.toLowerCase())},
